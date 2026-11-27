@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" role="img" aria-labelledby="title">
+  <title id="title">Abstract monochrome profile illustration</title>
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#777"/>
+    </pattern>
+    <linearGradient id="shade" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8f8f8"/>
+      <stop offset="1" stop-color="#d8d8d8"/>
+    </linearGradient>
+    <mask id="portrait">
+      <rect width="288" height="288" fill="#000"/>
+      <circle cx="145" cy="100" r="44" fill="#fff"/>
+      <path d="M56 288c4-62 35-96 89-96s83 34 87 96" fill="#fff"/>
+    </mask>
+  </defs>
+  <rect width="288" height="288" fill="#f3f3f3"/>
+  <path d="M0 224h288M0 244h288M0 264h288" stroke="#e4e4e4" stroke-width="1"/>
+  <circle cx="145" cy="100" r="46" fill="#b9b9b9"/>
+  <path d="M55 288c4-63 35-98 90-98s84 35 88 98" fill="url(#shade)"/>
+  <rect width="288" height="288" fill="url(#dots)" mask="url(#portrait)" opacity=".8"/>
+  <path d="M112 92c7-21 22-34 40-35 15 0 28 9 35 24" fill="none" stroke="#777" stroke-width="5" stroke-linecap="round"/>
+  <text x="144" y="270" fill="#777" font-family="monospace" font-size="9" letter-spacing="2" text-anchor="middle">PROFILE PLACEHOLDER</text>
+</svg>

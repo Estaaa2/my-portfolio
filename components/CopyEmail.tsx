@@ -4,24 +4,29 @@ import { useState } from "react";
 
 export default function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setCopyFailed(false);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+      setCopyFailed(true);
     }
   }
 
   return (
     <div className="email-row">
-      <span className="email">{email}</span>
+      <a className="email" href={`mailto:${email}`}>{email}</a>
       <button type="button" className="btn" onClick={copy}>
         {copied ? "Copied" : "Copy"}
       </button>
-      <a className="btn ghost" href={`mailto:${email}`}>Open mail app</a>
+      <span className="copy-status" aria-live="polite">
+        {copyFailed ? "Clipboard unavailable — select the address to copy." : ""}
+      </span>
     </div>
   );
 }
