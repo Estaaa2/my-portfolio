@@ -12,7 +12,7 @@ export default function CertificationsSection() {
   return (
     <Section
       id="certifications"
-      index="04"
+      index="03"
       title="certifications"
       headerAction={
         <button

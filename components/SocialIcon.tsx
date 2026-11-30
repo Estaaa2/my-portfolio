@@ -40,5 +40,17 @@ export default function SocialIcon({ name }: { name: string }) {
     );
   }
 
+  if (name === "gmail") {
+    return (
+      <svg {...common}>
+        <path d="M1.5 3.2v9c0 .45.35.8.8.8h1.8V5.3L1.5 3.2Z" fill="#4285F4" />
+        <path d="M11.9 5.3V13h1.8c.45 0 .8-.35.8-.8v-9l-2.6 2.1Z" fill="#34A853" />
+        <path d="M11.9 2.8v2.5l2.6-2.1v-.1c0-1.1-1.25-1.65-2.1-.95l-.5.65Z" fill="#FBBC04" />
+        <path d="M8 6.4 1.5 2.7v3L8 9.5l6.5-3.8v-3L8 6.4Z" fill="#EA4335" />
+        <path d="M1.5 3.2v-.1c0-1.1 1.25-1.65 2.1-.95l.5.65v2.5L1.5 3.2Z" fill="#C5221F" />
+      </svg>
+    );
+  }
+
   return null;
 }

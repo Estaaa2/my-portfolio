@@ -5,7 +5,6 @@ import GithubActivity from "@/components/GithubActivity";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import {
   achievements,
-  blogPosts,
   experience,
   profile,
   stack,
@@ -14,7 +13,6 @@ import {
 export default function PortfolioSections() {
   return (
     <>
-      <BlogSection />
       <ProjectsSection />
       <ExperienceSection />
       <CertificationsSection />
@@ -27,32 +25,13 @@ export function PortfolioExtras() {
   return <AchievementsSection />;
 }
 
-function BlogSection() {
-  return (
-    <Section id="blog" index="01" title="blog" href="#blog" linkLabel="all posts">
-      <div className="text-list">
-        {blogPosts.map((post) => (
-          <article className="blog-entry" key={post.title}>
-            <div className="entry-title-row">
-              <h3>{post.title}</h3>
-              <span className="sample-label">sample</span>
-            </div>
-            <p>{post.description}</p>
-            <time>{post.date}</time>
-          </article>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 function ProjectsSection() {
   return <ProjectShowcase />;
 }
 
 function ExperienceSection() {
   return (
-    <Section id="experience" index="03" title="experience">
+    <Section id="experience" index="02" title="experience">
       <div className="experience-list">
         {experience.map((item) => (
           <article className="experience-row" key={`${item.year}-${item.role}`}>
@@ -93,7 +72,7 @@ function ExperienceSection() {
 
 function GithubSection() {
   return (
-    <Section id="github" index="05" title="github">
+    <Section id="github" index="04" title="github">
       <GithubActivity username={profile.githubUsername} />
     </Section>
   );
@@ -101,7 +80,7 @@ function GithubSection() {
 
 function AchievementsSection() {
   return (
-    <Section id="achievements" index="07" title="achievements">
+    <Section id="achievements" index="06" title="achievements">
       <div className="achievement-list">
         {achievements.map((item) => (
           <article className="achievement-row" key={item.title}>

@@ -15,7 +15,7 @@ export default function Home() {
           <PortfolioSections />
           <section id="contact" className="content-section contact-section">
             <div className="section-head">
-              <h2>06 — contact</h2>
+              <h2>05 — contact</h2>
             </div>
             <h3 className="contact-title">Let&apos;s make something useful.</h3>
             <p className="contact-copy">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SocialIcon from "@/components/SocialIcon";
 
 export default function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -20,7 +21,10 @@ export default function CopyEmail({ email }: { email: string }) {
 
   return (
     <div className="email-row">
-      <a className="email" href={`mailto:${email}`}>{email}</a>
+      <a className="email" href={`mailto:${email}`}>
+        <SocialIcon name="gmail" />
+        {email}
+      </a>
       <button type="button" className="btn" onClick={copy}>
         {copied ? "Copied" : "Copy"}
       </button>

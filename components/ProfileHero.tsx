@@ -9,10 +9,10 @@ export default function ProfileHero() {
         <div className="profile-photo-wrap">
           <Image
             className="profile-photo"
-            src="/profile-placeholder.svg"
-            alt="Abstract profile placeholder illustration"
-            width={288}
-            height={288}
+            src="/dp.png"
+            alt="Piolo Lingo"
+            width={347}
+            height={298}
             priority
           />
         </div>

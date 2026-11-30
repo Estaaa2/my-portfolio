@@ -22,7 +22,6 @@ export const profile = {
 };
 
 export const nav = [
-  { label: "Blog", href: "#blog" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#stack" },
@@ -30,23 +29,6 @@ export const nav = [
   { label: "GitHub activity", href: "#github" },
   { label: "Contact", href: "#contact" },
   { label: "Achievements", href: "#achievements" },
-];
-export const blogPosts = [
-  {
-    title: "Making small projects feel complete",
-    description: "A sample note on choosing a clear scope, refining the details, and shipping a useful first version.",
-    date: "Sample · 2026",
-  },
-  {
-    title: "A few lessons from learning interface design",
-    description: "An illustrative post about balancing visual ideas with accessibility and everyday usability.",
-    date: "Sample · 2026",
-  },
-  {
-    title: "What I learned from building for the web",
-    description: "A placeholder reflection on experimenting with front-end tools and sharing work along the way.",
-    date: "Sample · 2025",
-  },
 ];
 
 export const graphicCollections = [
@@ -58,6 +40,7 @@ export const graphicCollections = [
   {
     name: "F1",
     description: "Formula 1 poster designs",
+    cover: "/projects/graphic/f1/25.webp",
     images: ["20", "21", "22", "23", "24", "25"].map((file) => `/projects/graphic/f1/${file}.webp`),
   },
   {

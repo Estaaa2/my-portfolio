@@ -50,6 +50,10 @@ html {
   scroll-padding-top: 72px;
 }
 
+::view-transition-group(root) {
+  animation-duration: 250ms;
+}
+
 body {
   min-width: 320px;
   margin: 0;
@@ -200,6 +204,9 @@ input:focus-visible {
 }
 
 .rail-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11px;
   overflow-wrap: anywhere;
 }
@@ -426,32 +433,6 @@ input:focus-visible {
   color: var(--ink);
 }
 
-.text-list {
-  display: grid;
-}
-
-.blog-entry {
-  border-bottom: 1px solid var(--line);
-  padding: 16px 0 18px;
-}
-
-.blog-entry:first-child {
-  padding-top: 0;
-}
-
-.blog-entry:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.entry-title-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.blog-entry h3,
 .experience-row h3,
 .credential-card h3,
 .achievement-row h3 {
@@ -459,19 +440,6 @@ input:focus-visible {
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.02em;
-}
-
-.blog-entry p {
-  max-width: 64ch;
-  margin: 5px 0 7px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.blog-entry time {
-  color: var(--subtle);
-  font-size: 10px;
 }
 
 .sample-label {
@@ -623,7 +591,12 @@ input:focus-visible {
   aspect-ratio: 4 / 5;
   border: 1px solid var(--line);
   border-radius: 7px;
+  padding: 0;
   background: var(--soft);
+  color: inherit;
+  font: inherit;
+  text-align: initial;
+  cursor: zoom-in;
 }
 
 .graphic-artwork-image {
@@ -633,6 +606,64 @@ input:focus-visible {
 
 .graphic-artwork-link:hover .graphic-artwork-image {
   transform: scale(1.02);
+}
+
+.image-lightbox {
+  position: fixed;
+  width: min(920px, calc(100vw - 40px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 40px 16px 14px;
+  overflow: visible;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.image-lightbox::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+
+.image-lightbox-stage {
+  position: relative;
+  width: 100%;
+  height: min(78vh, 740px);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.image-lightbox-image {
+  object-fit: contain;
+}
+
+.image-lightbox-caption {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  padding: 0;
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.image-lightbox-close svg {
+  width: 14px;
+  height: 14px;
 }
 
 .project-empty {
@@ -1033,6 +1064,9 @@ input:focus-visible {
 }
 
 .email {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 14px;
   font-weight: 500;
 }

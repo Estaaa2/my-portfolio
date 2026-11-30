@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import SocialIcon from "@/components/SocialIcon";
 import { nav, profile } from "@/lib/data";
 
 type Theme = "system" | "light" | "dark";
@@ -13,6 +15,24 @@ export default function Header() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  function changeTheme(nextTheme: Theme) {
+    const updateTheme = () => {
+      flushSync(() => {
+        document.documentElement.dataset.theme = nextTheme;
+        setTheme(nextTheme);
+      });
+    };
+
+    if (
+      typeof document.startViewTransition === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.startViewTransition(updateTheme);
+    } else {
+      updateTheme();
+    }
+  }
 
   const navigation = (
     <nav className="side-links" aria-label="Portfolio sections">
@@ -30,9 +50,12 @@ export default function Header() {
         <Link className="rail-logo" href="#top">{profile.name}</Link>
         {navigation}
         <div className="rail-bottom">
-          <ThemePicker theme={theme} onChange={setTheme} />
+          <ThemePicker theme={theme} onChange={changeTheme} />
           <p className="rail-contact">For work, projects & everything else</p>
-          <a className="rail-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a className="rail-email" href={`mailto:${profile.email}`}>
+            <SocialIcon name="gmail" />
+            {profile.email}
+          </a>
         </div>
       </aside>
 
@@ -53,8 +76,11 @@ export default function Header() {
       {menuOpen && (
         <div className="mobile-menu" id="mobile-menu">
           {navigation}
-          <ThemePicker theme={theme} onChange={setTheme} />
-          <a className="rail-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <ThemePicker theme={theme} onChange={changeTheme} />
+          <a className="rail-email" href={`mailto:${profile.email}`}>
+            <SocialIcon name="gmail" />
+            {profile.email}
+          </a>
         </div>
       )}
     </>
